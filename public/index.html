@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One-to-One Video Call</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="lobby-body">
+  <div id="loginScreen" class="login-screen">
+    <h1>🎀 Video Call</h1>
+    <input id="usernameInput" placeholder="Enter your name" />
+    <button id="loginBtn">Join</button>
+  </div>
+
+  <div id="lobbyScreen" class="lobby-screen hidden">
+    <h2 id="welcome"></h2>
+    <div id="notifications" class="notifications"></div>
+    <div id="usersContainer" class="users-container"></div>
+    <div id="callSection" class="call-section hidden">
+      <h3 id="callTitle"></h3>
+      <div class="videos">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="muteButton">Mute</button>
+        <span id="muteStatus" class="status-text"></span>
+        <button id="cameraButton">Camera Off</button>
+        <span id="cameraStatus" class="status-text"></span>
+        <button id="fullscreenButton">Fullscreen</button>
+        <button id="endCallButton">End Call</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
